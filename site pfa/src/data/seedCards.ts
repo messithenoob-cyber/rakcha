@@ -1,0 +1,88 @@
+import type { GameCard, GameId } from '../types/domain'
+
+type SeedCard = Omit<GameCard, 'id' | 'createdBy' | 'createdAt'>
+
+const prompts: Record<GameId, string[]> = {
+  tala3ni: [
+    'La patience',
+    'La chance',
+    'Le travail',
+    'L’amitié',
+    'La famille',
+    'La jalousie',
+    'Le voyage',
+    'Le courage',
+    'La mer',
+    'La réussite',
+  ],
+  a9na3ni: [
+    'Le petit-déjeuner est-il le repas le plus important ?',
+    'Faut-il toujours dire toute la vérité ?',
+    'La vie en ville est-elle meilleure ?',
+    'Les vacances doivent-elles être planifiées ?',
+    'Peut-on être ami avec son ex ?',
+    'Le téléphone nous rapproche-t-il vraiment ?',
+    'Faut-il apprendre à cuisiner à l’école ?',
+    'Le hasard décide-t-il de nos vies ?',
+    'Vaut-il mieux être riche ou libre ?',
+    'Un bon film doit-il avoir une fin heureuse ?',
+  ],
+  t7al7iz: [
+    'Quelle planète est surnommée la planète rouge ?',
+    'Combien de côtés possède un hexagone ?',
+    'Quel est le plus grand océan ?',
+    'Quelle langue parle-t-on principalement au Brésil ?',
+    'Combien de minutes y a-t-il dans une heure ?',
+    'Quel animal est connu pour changer de couleur ?',
+    'Quel est le symbole chimique de l’or ?',
+    'Dans quel sport marque-t-on un panier ?',
+    'Quel mois vient juste après avril ?',
+    'Quel instrument possède des touches noires et blanches ?',
+  ],
+  'mouch-kifi': [
+    'Un plat que tu pourrais manger chaque semaine',
+    'Un prénom qui sonne bien',
+    'Une couleur pour une voiture',
+    'Une destination de week-end',
+    'Un objet toujours dans ta poche',
+    'Une chanson que tout le monde connaît',
+    'Un animal qui ferait un bon colocataire',
+    'Une excuse pour arriver en retard',
+    'Une chose à ne jamais oublier',
+    'Un parfum de glace',
+  ],
+  '3awed': [
+    'Des choses que l’on trouve dans une cuisine',
+    'Des métiers',
+    'Des villes tunisiennes',
+    'Des objets ronds',
+    'Des raisons de faire la fête',
+    'Des animaux qui nagent',
+    'Des mots qui commencent par M',
+    'Des choses que l’on emporte en voyage',
+    'Des sports',
+    'Des ingrédients pour une pizza',
+  ],
+  'ey-walla-le': [
+    'J’ai déjà dormi sous une tente.',
+    'Je sais faire un plat sans recette.',
+    'Je préfère le thé au café.',
+    'J’ai déjà gagné un concours.',
+    'Je connais une chanson par cœur dans trois langues.',
+    'Je n’ai jamais regardé la fin d’une série populaire.',
+    'Je peux reconnaître une ville les yeux fermés.',
+    'J’ai déjà parlé à un inconnu dans un train.',
+    'Je collectionne quelque chose depuis l’enfance.',
+    'Je me suis déjà trompé de jour pour un rendez-vous.',
+  ],
+}
+
+export const SEED_CARDS: SeedCard[] = Object.entries(prompts).flatMap(([gameId, gamePrompts]) =>
+  gamePrompts.map((prompt, index) => ({
+    gameId: gameId as GameId,
+    prompt,
+    category: gameId,
+    difficulty: index % 3 === 0 ? 'easy' : index % 3 === 1 ? 'medium' : 'hard',
+    active: true,
+  })),
+)
